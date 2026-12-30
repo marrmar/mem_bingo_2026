@@ -1,0 +1,1103 @@
+/* Lively Festive Print-Poster & Collectible Bingo (Taste Skill 2.6 expressive direction)
+   Display: Unbounded (heavy Cyrillic) · UI/Body: Onest
+   Palette: Warm Cream Paper, Festive Scarlet, Pine Emerald, Holiday Gold, Deep Ink */
+:root {
+  --ink: #13221D;
+  --ink-muted: #455951;
+  --cream: #FDF6E8;
+  --cream-card: #FFFDF7;
+  --scarlet: #DB2B2B;
+  --scarlet-deep: #B51E1E;
+  --pine: #117A54;
+  --pine-deep: #0C5C3F;
+  --gold: #FFBE2E;
+  --gold-soft: #FFE49E;
+  --mint: #D9F2E4;
+  --mandarin: #FFE7BE;
+  --frost: #DCEEFB;
+  --blush: #FDE2DF;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --font-display: 'Unbounded', sans-serif;
+  --font-ui: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--cream);
+  font-variant-ligatures: no-common-ligatures;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Taste-skill page-wide subtle print grain (one texture, fixed, still, never blocks clicks) */
+html[data-texture="grain"] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.055;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+.cell:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Confetti & Snow FX Canvas */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Two-Column Asymmetric Poster Shell */
+.app-shell {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ---------------- LEFT FESTIVE POSTER RAIL ---------------- */
+.poster-rail {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 18px;
+  background: var(--scarlet);
+  color: var(--cream-card);
+  border-right: 3px solid var(--ink);
+}
+
+.rail-top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sticker-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* Taste-skill die-cut sticker (1 per screen, tilted within 8deg) */
+.sticker {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-4deg);
+}
+
+/* Display lettering with crisp hard print shadow */
+.poster-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(34px, 3.1vw, 44px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--cream-card);
+  text-shadow: 4px 4px 0 var(--ink);
+  font-feature-settings: "liga" 0;
+}
+
+.poster-year {
+  color: var(--gold);
+  font-size: clamp(44px, 4vw, 56px);
+  line-height: 0.96;
+}
+
+.rail-lead {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: rgba(255, 253, 247, 0.92);
+}
+
+/* Live Bingo Celebration Banner inside rail */
+.bingo-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 13px;
+  border-radius: var(--r-md);
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
+}
+
+.bingo-banner[hidden] {
+  display: none;
+}
+
+.bingo-banner:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.bingo-banner:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.bingo-banner strong {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.bingo-banner span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Score Card + 4x4 Live Mini Radar */
+.score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.score-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.score-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.score-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  min-width: 64px;
+}
+
+.score-value {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.score-total {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-left: 2px;
+}
+
+.score-lines.has-accent {
+  color: var(--scarlet);
+}
+
+.mini-radar {
+  display: grid;
+  grid-template-columns: repeat(4, 12px);
+  gap: 3px;
+  padding: 6px;
+  border-radius: 7px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+}
+
+.radar-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #E8DFCE;
+  border: 1px solid rgba(19, 34, 29, 0.25);
+  transition: background-color 0.16s ease, transform 0.16s var(--ease);
+}
+
+.radar-dot.is-marked {
+  background: var(--scarlet);
+  border-color: var(--ink);
+}
+
+.radar-dot.is-bingo {
+  background: var(--gold);
+  border-color: var(--ink);
+  transform: scale(1.06);
+}
+
+/* Tactile Offset Buttons (taste-skill expressive data-buttons="offset") */
+.rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rail-actions-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn-primary {
+  background: var(--pine);
+  color: var(--cream-card);
+}
+
+.btn-primary:hover {
+  background: #148C61;
+}
+
+.btn-primary.is-copied {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn-secondary {
+  background: var(--cream-card);
+  color: var(--ink);
+  padding: 8px 8px;
+  font-size: 12.5px;
+}
+
+.btn-secondary:hover {
+  background: #FFFFFF;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 8px 8px;
+  font-size: 12.5px;
+}
+
+.btn-gold:hover {
+  background: #FFCA4D;
+}
+
+.rail-footnote {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(255, 253, 247, 0.85);
+}
+
+.rail-link {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rail-link:hover {
+  color: #FFFFFF;
+}
+
+/* ---------------- RIGHT WARM CREAM PRINT STAGE ---------------- */
+.board-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 22px 18px;
+  min-width: 0;
+}
+
+/* Graphic Festive Party Bunting Flags along the top of the board stage */
+.bunting {
+  position: relative;
+  height: 28px;
+  margin: 0 -22px 10px;
+  padding: 0 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  border-bottom: 2px dashed rgba(19, 34, 29, 0.14);
+}
+
+.flag {
+  width: 24px;
+  height: 22px;
+  flex-shrink: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--flag-color);
+  position: relative;
+}
+
+.board-container {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bingo-board {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--cols, 4), minmax(136px, 1fr));
+  gap: 11px;
+}
+
+/* Collectible Print Card Palette (4 cheerful festive print stocks) */
+.cell[data-tone="0"] { --card-bg: var(--cream-card); --card-tag: var(--scarlet); }
+.cell[data-tone="1"] { --card-bg: var(--mint); --card-tag: var(--pine); }
+.cell[data-tone="2"] { --card-bg: var(--mandarin); --card-tag: #C65D14; }
+.cell[data-tone="3"] { --card-bg: var(--frost); --card-tag: #1B5E8C; }
+
+/* Individual Collectible Bingo Card */
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px 10px;
+  border-radius: var(--r-md);
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.15s ease;
+  user-select: none;
+  overflow: hidden;
+}
+
+.cell:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.cell:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cell-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Real Mini Meme Preview Thumbnail right on the card! */
+.cell-preview-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cell-thumb {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--cream-card);
+  overflow: hidden;
+  box-shadow: 2px 2px 0 rgba(19, 34, 29, 0.28);
+}
+
+.cell-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cell-thumb-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(19, 34, 29, 0.42);
+  color: var(--cream-card);
+}
+
+.cell-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1.5px solid var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Chunky Physical Check Chip */
+.cell-chip {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream-card);
+  color: transparent;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+}
+
+.cell-chip:hover {
+  background: var(--gold);
+}
+
+.cell-chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.cell-text {
+  margin: 8px 0 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--ink);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.cell-stamp {
+  display: none;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--ink);
+}
+
+/* Marked Card — Bold Festive Scarlet */
+.cell.is-marked {
+  background: var(--scarlet);
+  color: var(--cream-card);
+}
+
+.cell.is-marked .cell-text {
+  color: var(--cream-card);
+}
+
+.cell.is-marked .cell-count {
+  background: rgba(19, 34, 29, 0.28);
+  color: var(--cream-card);
+  border-color: rgba(255, 253, 247, 0.6);
+}
+
+.cell.is-marked .cell-chip {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.cell.is-marked .cell-stamp {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Winning BINGO Line — Radiant Holiday Gold */
+.cell.is-bingo {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.cell.is-bingo .cell-text {
+  color: var(--ink);
+}
+
+.cell.is-bingo .cell-count {
+  background: var(--cream-card);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.cell.is-bingo .cell-chip {
+  background: var(--pine);
+  color: var(--cream-card);
+}
+
+.cell.is-bingo .cell-stamp {
+  display: inline-block;
+  background: var(--scarlet);
+  color: var(--cream-card);
+}
+
+/* ---------------- COLLECTIBLE MEME CARD MODAL ---------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(19, 34, 29, 0.78);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-collectible {
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 9px 9px 0 var(--ink);
+  overflow: hidden;
+  animation: pop-in 0.16s var(--ease);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.14s ease;
+}
+
+.btn-icon:hover {
+  background: var(--scarlet);
+  color: var(--cream-card);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn-icon:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Emerald Collectible Art Window */
+.modal-art-window {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 58px;
+  border-radius: var(--r-md);
+  background: var(--pine);
+  border: 2.5px solid var(--ink);
+}
+
+.stage-figure {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.stage-media-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-media-wrap img {
+  display: block;
+  max-width: 100%;
+  max-height: min(51vh, 455px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: #FFFFFF;
+}
+
+.stage-media-wrap img[hidden],
+.stage-video[hidden] {
+  display: none;
+}
+
+.stage-video {
+  display: block;
+  width: min(100%, 600px);
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  border: 2.5px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--ink);
+}
+
+.stage-video.is-short {
+  width: auto;
+  height: min(52vh, 460px);
+  max-width: 100%;
+  aspect-ratio: 9 / 16;
+}
+
+.stage-caption-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.stage-caption {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--cream-card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.stage-caption[hidden] {
+  display: none;
+}
+
+.stage-link {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.stage-link:hover {
+  background: #FFCF5C;
+}
+
+.stage-link[hidden] {
+  display: none;
+}
+
+.stage-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.stage-nav:hover {
+  transform: translate(-1px, calc(-50% - 1px));
+}
+
+.stage-nav:active {
+  transform: translate(3px, calc(-50% + 3px));
+}
+
+.stage-prev {
+  left: 10px;
+}
+
+.stage-next {
+  right: 10px;
+}
+
+.stage-nav[hidden] {
+  display: none;
+}
+
+/* Polaroid Thumbnail Strip */
+.modal-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.modal-thumbs[hidden] {
+  display: none;
+}
+
+.thumb-btn {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  overflow: hidden;
+  opacity: 0.65;
+  transition: opacity 0.14s ease, transform 0.12s ease;
+}
+
+.thumb-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.thumb-btn.is-active {
+  opacity: 1;
+  border-color: var(--scarlet);
+  box-shadow: 3px 3px 0 var(--scarlet);
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Modal Footer */
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 2px;
+}
+
+.modal-counter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.counter-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-keys {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.btn-mark {
+  background: var(--scarlet);
+  color: var(--cream-card);
+  padding: 9px 18px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-mark:hover {
+  background: #EC3636;
+}
+
+.btn-mark.is-marked {
+  background: var(--pine);
+  color: var(--cream-card);
+}
+
+.btn-mark-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .cell,
+  .btn,
+  .btn-icon,
+  .bingo-banner,
+  .modal-collectible {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1080px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .poster-rail {
+    border-right: none;
+    border-bottom: 3px solid var(--ink);
+    padding: 18px 20px 22px;
+    gap: 14px;
+  }
+
+  .rail-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px 20px;
+  }
+
+  .bingo-banner {
+    grid-column: 1 / -1;
+  }
+
+  .poster-title {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .rail-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .rail-actions .btn-primary {
+    flex: 1 1 200px;
+  }
+
+  .rail-actions-row {
+    flex: 1 1 240px;
+  }
+
+  .board-stage {
+    padding: 0 16px 24px;
+  }
+
+  .bunting {
+    margin: 0 -16px 12px;
+  }
+
+  .bingo-board {
+    grid-template-rows: auto;
+  }
+
+  .cell {
+    min-height: 142px;
+  }
+}
+
+@media (max-width: 640px) {
+  .poster-rail {
+    padding: 16px 14px 18px;
+  }
+
+  .rail-top {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-title {
+    font-size: 30px;
+  }
+
+  .poster-year {
+    font-size: 36px;
+  }
+
+  .bingo-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .cell {
+    min-height: 138px;
+    padding: 9px 10px;
+  }
+
+  .cell-thumb {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cell-text {
+    font-size: 13px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-collectible {
+    padding: 10px;
+    max-height: calc(100vh - 20px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .modal-title {
+    font-size: 13px;
+  }
+
+  .modal-art-window {
+    padding: 12px 44px;
+  }
+
+  .stage-prev {
+    left: 6px;
+  }
+
+  .stage-next {
+    right: 6px;
+  }
+
+  .modal-keys {
+    display: none;
+  }
+}
